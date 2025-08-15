@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍌 SISTEM KEAMANAN PISANG 🍌</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(45deg, #ffeb3b, #ff9800, #ffeb3b, #ff9800);
+            background-size: 400% 400%;
+            animation: gradientShift 3s ease infinite;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .banana-rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .banana {
+            position: absolute;
+            font-size: 30px;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0.5;
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .warning-box {
+            background: rgba(255, 0, 0, 0.9);
+            border: 5px solid #ff5722;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.7);
+            animation: pulse 1.5s infinite, shake 0.5s infinite;
+            max-width: 600px;
+            margin: 20px;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 30px rgba(255, 0, 0, 0.7); }
+            50% { box-shadow: 0 0 60px rgba(255, 0, 0, 1); }
+            100% { box-shadow: 0 0 30px rgba(255, 0, 0, 0.7); }
+        }
+
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-2px); }
+            50% { transform: translateX(2px); }
+            75% { transform: translateX(-1px); }
+            100% { transform: translateX(0); }
+        }
+
+        .title {
+            color: white;
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+        }
+
+        .warning-text {
+            color: white;
+            font-size: 1.3em;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+        }
+
+        .fake-progress {
+            background: rgba(0,0,0,0.3);
+            border-radius: 25px;
+            padding: 5px;
+            margin: 20px 0;
+        }
+
+        .progress-bar {
+            height: 30px;
+            background: linear-gradient(90deg, #4caf50, #8bc34a);
+            border-radius: 20px;
+            animation: progress 10s linear infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        @keyframes progress {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+
+        .fake-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .fake-btn {
+            padding: 15px 30px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            animation: buttonGlow 2s infinite;
+        }
+
+        .fake-btn.stop {
+            background: #f44336;
+            color: white;
+        }
+
+        .fake-btn.ok {
+            background: #4caf50;
+            color: white;
+        }
+
+        .fake-btn:hover {
+            transform: scale(1.1);
+            animation: none;
+        }
+
+        @keyframes buttonGlow {
+            0% { box-shadow: 0 0 10px rgba(255,255,255,0.5); }
+            50% { box-shadow: 0 0 20px rgba(255,255,255,0.8); }
+            100% { box-shadow: 0 0 10px rgba(255,255,255,0.5); }
+        }
+
+        .banana-icon {
+            font-size: 4em;
+            margin: 20px;
+            animation: spin 3s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .exit-hint {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 10px;
+            font-size: 0.9em;
+            z-index: 100;
+            animation: blink 2s infinite;
+        }
+
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0.3; }
+            100% { opacity: 1; }
+        }
+
+        .fake-code {
+            background: rgba(0,0,0,0.7);
+            color: #00ff00;
+            font-family: 'Courier New', monospace;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-size: 0.9em;
+            text-align: left;
+            overflow: hidden;
+        }
+
+        .typing-text {
+            animation: typing 3s steps(40, end) infinite;
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="banana-rain" id="bananaRain"></div>
+    
+    <div class="container">
+        <div class="banana-icon">🍌</div>
+        
+        <div class="warning-box">
+            <h1 class="title">⚠️ PERINGATAN KEAMANAN ⚠️</h1>
+            
+            <div class="warning-text">
+                <strong>HP ANDA TELAH DISADAP!</strong><br><br>
+                Sistem keamanan pisang telah mendeteksi aktivitas mencurigakan pada perangkat Anda.<br>
+                Semua data pribadi sedang dienkripsi dengan algoritma pisang quantum.
+            </div>
+
+            <div class="fake-progress">
+                <div class="progress-bar">
+                    <span>Mengamankan data... <span id="percentage">0%</span></span>
+                </div>
+            </div>
+
+            <div class="fake-code">
+                <div class="typing-text" id="typingCode">
+                    > Mengakses sistem...<br>
+                    > Bypass firewall pisang...<br>
+                    > Mengunduh foto-foto pisang...<br>
+                    > Status: BERHASIL 🍌<br>
+                </div>
+            </div>
+
+            <div class="warning-text">
+                Data yang telah diambil:<br>
+                📱 Kontak telepon<br>
+                📷 Album foto pisang<br>
+                💬 Chat WhatsApp tentang buah<br>
+                🎵 Playlist lagu "Pisang Enak"<br>
+                🔐 Password akun e-commerce buah
+            </div>
+
+            <div class="fake-buttons">
+                <button class="fake-btn stop" onclick="fakeTryStop()">HENTIKAN!</button>
+                <button class="fake-btn ok" onclick="fakeAccept()">TERIMA NASIB</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="exit-hint">
+        💡 Hint: Buka tab baru untuk keluar (Ctrl+T)
+    </div>
+
+    <script>
+        // Membuat hujan pisang
+        function createBananaRain() {
+            const bananaRain = document.getElementById('bananaRain');
+            const bananas = ['🍌', '🍌', '🍌', '🍌', '🍌'];
+            
+            setInterval(() => {
+                const banana = document.createElement('div');
+                banana.className = 'banana';
+                banana.innerHTML = bananas[Math.floor(Math.random() * bananas.length)];
+                banana.style.left = Math.random() * 100 + 'vw';
+                banana.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                banana.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                
+                bananaRain.appendChild(banana);
+                
+                setTimeout(() => {
+                    banana.remove();
+                }, 5000);
+            }, 200);
+        }
+
+        // Update progress bar
+        let progress = 0;
+        function updateProgress() {
+            const progressBar = document.querySelector('.progress-bar');
+            const percentage = document.getElementById('percentage');
+            
+            setInterval(() => {
+                progress += Math.random() * 2;
+                if (progress > 100) progress = 0;
+                
+                progressBar.style.width = progress + '%';
+                percentage.textContent = Math.floor(progress) + '%';
+            }, 100);
+        }
+
+        // Fungsi tombol palsu
+        function fakeTryStop() {
+            alert('🍌 Maaf! Proses tidak dapat dihentikan.\nSistem pisang terlalu kuat! 🍌');
+            
+            // Tambah efek gemetar
+            document.body.style.animation = 'shake 0.1s infinite';
+            setTimeout(() => {
+                document.body.style.animation = '';
+            }, 1000);
+        }
+
+        function fakeAccept() {
+            alert('🎉 Terima kasih telah menerima takdir pisang Anda!\nAnda sekarang menjadi bagian dari Banana Network! 🍌');
+            
+            // Ubah background jadi lebih kuning
+            document.body.style.background = 'linear-gradient(45deg, #ffeb3b, #ffc107, #ffeb3b, #ffc107)';
+        }
+
+        // Mencegah reload dan back
+        window.addEventListener('beforeunload', function (e) {
+            e.preventDefault();
+            e.returnValue = '🍌 Yakin mau ninggalin Banana Security System? 🍌';
+            return e.returnValue;
+        });
+
+        // Mencegah shortcut keyboard umum
+        document.addEventListener('keydown', function(e) {
+            // Mencegah F5, Ctrl+R (refresh)
+            if (e.key === 'F5' || (e.ctrlKey && e.key === 'r')) {
+                e.preventDefault();
+                alert('🍌 Nice try! Tapi refresh tidak akan menyelamatkan Anda! 🍌');
+                return false;
+            }
+            
+            // Mencegah Alt+F4
+            if (e.altKey && e.key === 'F4') {
+                e.preventDefault();
+                alert('🍌 Alt+F4 tidak bekerja di sini! Banana power! 🍌');
+                return false;
+            }
+            
+            // Mencegah Ctrl+W (close tab) - tapi masih bisa dibuka tab baru
+            if (e.ctrlKey && e.key === 'w') {
+                e.preventDefault();
+                alert('🍌 Gunakan Ctrl+T untuk membuka tab baru sebagai jalan keluar! 🍌');
+                return false;
+            }
+        });
+
+        // Menjalankan semua fungsi
+        createBananaRain();
+        updateProgress();
+
+        // Pesan selamat datang
+        setTimeout(() => {
+            alert('🍌 Selamat datang di Banana Security System!\nIni adalah website prank. Untuk keluar, buka tab baru! 🍌');
+        }, 1000);
+
+        // Easter egg: jika user mengklik pisang yang jatuh
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('banana')) {
+                e.target.style.fontSize = '50px';
+                e.target.style.animation = 'spin 0.5s linear';
+                setTimeout(() => {
+                    e.target.style.fontSize = '30px';
+                }, 500);
+            }
+        });
+
+        // Efek suara palsu (visual feedback)
+        let soundEffect = 0;
+        setInterval(() => {
+            soundEffect++;
+            if (soundEffect % 50 === 0) {
+                document.querySelector('.warning-box').style.transform = 'scale(1.02)';
+                setTimeout(() => {
+                    document.querySelector('.warning-box').style.transform = 'scale(1)';
+                }, 100);
+            }
+        }, 100);
+    </script>
+</body>
+</html>
